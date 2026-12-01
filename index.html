@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1020">
-<meta name="description" content="Karimov Vasliddin — dasturchi va Inha University (Toshkent) IT talabasi. Aloqa: Telegram, Instagram, telefon, Gmail.">
-<title>Karimov Vasliddin — Dasturchi va IT talabasi</title>
+<meta name="description" content="Karimov Vasliddin — developer and IT student at Inha University in Tashkent. Contact: Telegram, Instagram, phone, Gmail.">
+<title>Karimov Vasliddin — Developer and IT student</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -152,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 var T={uz:{n_about:"Men haqimda",n_skills:"Qiziqishlar",n_project:"Loyiha",n_contact:"Aloqa",eyebrow:"Dasturchi · Toshkent",hi:"Salom, men",lead:"Inha University in Tashkent'da Axborot texnologiyalari yo'nalishida o'qiyman. G'oyalarni ishlaydigan veb-loyihalarga aylantirishni yaxshi ko'raman.",cta1:"Bog'lanish",k_about:"01 / Men haqimda",h_about:"Boshlang'ich yo'l, katta maqsad.",about1:"Men dasturlash va texnologiyalarga qiziqaman. Narsalar qanday ishlashini tushunish, muammolarni yechish va amalda o'rganish menga yoqadi.",about2:"Maqsadim — kuchli asos qurib, real foydali loyihalar yaratadigan dasturchi bo'lish.",edu_k:"Ta'lim",edu_p:"Axborot texnologiyalari (IT) yo'nalishi, 1-kurs. Texnologiya, matematika va muloqot bo'yicha mustahkam asos olmoqdaman.",s1:"Yo'nalish",s2:"Kurs",k_skills:"02 / Nima bilan shug'ullanaman",h_skills:"Qiziqish va ko'nikmalar.",c1h:"Veb-dasturlash",c1p:"Zamonaviy, sodda va moslashuvchan saytlar yasayman.",c2h:"Tarmoqlar",c2p:"Tarmoq tushunchalarini laboratoriya ishlarida amaliy o'rganaman.",c3h:"Muammo yechish",c3p:"Mantiqiy va tahliliy fikrlash orqali murakkab masalalarni bosqichlarga bo'laman.",k_project:"03 / Loyiha",h_project:"Tanlangan ish.",pp:"Lab 8a bo'yicha yozuvlar to'plami: tarmoq tushunchalarini o'rganish, raqamli izlarni kuzatish va olingan bilimlarni hujjatlashtirish.",k_contact:"04 / Aloqa",h_contact:"Keling, bog'lanamiz.",phone:"Telefon",foot:"Toshkent, O'zbekiston"},
 en:{n_about:"About",n_skills:"Interests",n_project:"Project",n_contact:"Contact",eyebrow:"Developer · Tashkent",hi:"Hi, I'm",lead:"I study Information Technology at Inha University in Tashkent. I love turning ideas into working web projects.",cta1:"Get in touch",k_about:"01 / About me",h_about:"Early start, big goals.",about1:"I'm passionate about programming and technology. I enjoy understanding how things work, solving problems and learning by doing.",about2:"My goal is to build a strong foundation and become a developer who creates genuinely useful projects.",edu_k:"Education",edu_p:"Information Technology (IT), first year. Building a solid foundation in technology, mathematics and communication.",s1:"Field",s2:"Year",k_skills:"02 / What I do",h_skills:"Interests and skills.",c1h:"Web development",c1p:"I build modern, clean and responsive websites.",c2h:"Networking",c2p:"I learn networking concepts hands-on through lab work.",c3h:"Problem solving",c3p:"I break complex problems into steps with logical, analytical thinking.",k_project:"03 / Project",h_project:"Selected work.",pp:"Notes from Lab 8a: exploring networking concepts, following digital clues and documenting what I learned.",k_contact:"04 / Contact",h_contact:"Let's connect.",phone:"Phone",foot:"Tashkent, Uzbekistan"}};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-var lang=store("lang")||"uz";
+var lang=store("lang")||"en";
 function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll("[data-i]").forEach(function(e){var v=T[l][e.getAttribute("data-i")];if(v)e.textContent=v});document.getElementById("lang").textContent=l==="uz"?"EN":"UZ";document.title=l==="uz"?"Karimov Vasliddin — Dasturchi va IT talabasi":"Karimov Vasliddin — Developer and IT student";store("lang",l)}
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);document.getElementById("theme").textContent=t==="dark"?"☾":"☀";store("theme",t)}
 document.getElementById("lang").onclick=function(){setLang(lang==="uz"?"en":"uz")};
