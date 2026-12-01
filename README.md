@@ -2,7 +2,7 @@
 
 Shaxsiy sayt: dasturchi va Inha University in Tashkent IT talabasi.
 
-Sayt: https://vasliddinoo1-jpg.github.io/Vasliddin.github.io/
+Sayt: https://vasliddin01.github.io/
 
 ## Aloqa
 - Telegram: [@karimovo1](https://t.me/karimovo1)
