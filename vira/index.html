@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIRA — do'kon boshqaruv tizimi</title>
+<meta name="description" content="VIRA: kiyim do'konlari uchun savdo (POS), ombor, yetkazib beruvchilar, qarzlar va hisobotlarni bitta joyda boshqaradigan veb-dastur. Kompyuter va telefonda ishlaydi.">
+<meta property="og:title" content="VIRA — do'kon boshqaruv tizimi">
+<meta property="og:description" content="Savdo, ombor, qarz va hisobotlar — bitta dasturda. Kompyuter va telefonda.">
+<meta property="og:image" content="img/dashboard-d.jpg">
+<style>
+:root{--bg:#f6f7fb;--ink:#12172b;--mut:#5b6380;--card:#fff;--line:#e3e6f0;--brand:#2f4fd8;--brand2:#6b4fe0;--ok:#16a34a;--dark:#0e1424}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav b{font-size:20px;letter-spacing:.5px}nav .sp{flex:1}
+nav a.l{font-size:14px;color:var(--mut);text-decoration:none}nav a.l:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.hero{background:radial-gradient(1200px 500px at 70% -10%,#dfe5ff 0,transparent 60%),radial-gradient(900px 400px at 0 0,#ece6ff 0,transparent 55%);padding:64px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);background:#e6ebff;border-radius:99px;padding:5px 12px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:14px 0 16px;letter-spacing:-1px}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 8px}
+.shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 60px -25px rgba(30,40,110,.35),0 6px 18px rgba(30,40,110,.08);background:#fff;overflow:hidden}
+.shot img{width:100%}
+.zoom{cursor:zoom-in}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.stat b{display:block;font-size:30px;letter-spacing:-.5px;color:var(--brand)}.stat span{color:var(--mut);font-size:14px}
+section{padding:70px 0}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.6px;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--mut);font-size:18px;max-width:680px;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.f i{font-style:normal;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e9edff;font-size:22px;margin-bottom:12px}
+.f h3{margin:0 0 6px;font-size:18px}.f p{margin:0;color:var(--mut);font-size:15px}
+.dark{background:var(--dark);color:#e9ecf8}.dark .sub{color:#aab2d0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid #2b3556;background:#161d33;color:#cfd5ee;padding:8px 15px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.gal{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;align-items:center}
+.gal .cap h3{margin:0 0 8px;font-size:24px}.gal .cap p{color:#aab2d0;margin:0 0 12px}
+.gal ul{padding-left:18px;margin:0;color:#cfd5ee}.gal li{margin:5px 0}
+.phones{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.phone{width:210px;border-radius:30px;border:8px solid #12172b;background:#12172b;box-shadow:0 24px 50px -20px rgba(20,30,90,.55);overflow:hidden}
+.phone img{border-radius:22px;width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.role{border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--line)}
+.role h3{margin:0 0 4px}.role small{color:var(--brand);font-weight:700}
+.role ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mut)}
+.sec .f{background:#121a30;border-color:#232d4d}.sec .f p{color:#aab2d0}.sec .f i{background:#1c2748}.sec .f h3{color:#fff}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 4px;font-size:16px}.step p{margin:0;color:var(--mut);font-size:14px}
+.cta2{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border-radius:26px;padding:46px 34px;text-align:center}
+.cta2 h2{color:#fff}.cta2 p{color:#e3e6ff;max-width:620px;margin:0 auto 22px;font-size:18px}
+.cta2 .btn{background:#fff;color:var(--brand)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;text-align:center}
+#lb{position:fixed;inset:0;background:rgba(8,12,28,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-height:92vh;border-radius:12px}
+@media(max-width:900px){.hero .wrap,.split,.gal{grid-template-columns:1fr}.grid,.roles{grid-template-columns:1fr 1fr}.stats,.timeline{grid-template-columns:1fr 1fr}nav a.l{display:none}}
+@media(max-width:560px){.grid,.roles,.timeline{grid-template-columns:1fr}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>VIRA</b><span class="sp"></span><a class="l" href="#imkoniyat">Imkoniyatlar</a><a class="l" href="#ekran">Ekranlar</a><a class="l" href="#hisobot">Hisobotlar</a><a class="l" href="#xavfsizlik">Xavfsizlik</a><a class="btn" href="#aloqa">Bog'lanish</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Kiyim do'konlari uchun</span>
+    <h1>Do'koningiz hisobi <span>bitta dasturda</span></h1>
+    <p class="lead">Sotuv, ombor, yetkazib beruvchilar, qarzlar va foyda hisoboti. Kompyuterda ham, telefonda ham. Daftar va Excelni almashtiradigan, haqiqiy do'konda ishlayotgan tizim.</p>
+    <div class="cta"><a class="btn" href="#ekran">Ekranlarni ko'rish</a><a class="btn ghost" href="#imkoniyat">Nimalar qila oladi?</a></div>
+  </div>
+  <div class="shot zoom"><img src="img/dashboard-d.jpg" alt="VIRA bosh sahifasi" loading="eager"></div>
+</div>
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>3 rol</b><span>direktor, zamdirektor, sotuvchi</span></div>
+  <div class="stat"><b>3 til</b><span>o'zbek, rus, ingliz</span></div>
+  <div class="stat"><b>Pochka</b><span>hisobi hamma joyda: kirim, ombor, sotuv</span></div>
+  <div class="stat"><b>Kunlik</b><span>avtomatik zaxira nusxa</span></div>
+</div></div></header>
+
+<section id="imkoniyat"><div class="wrap">
+  <h2>Do'konning butun ishi shu yerda</h2>
+  <p class="sub">Har bir bo'lim do'kon egasi va sotuvchi ishini yengillashtirish uchun yozilgan.</p>
+  <div class="grid">
+    <div class="f"><i>🧾</i><h3>Tez sotuv (POS)</h3><p>Shtrix-kod yoki nom bilan tovar topiladi. Naqd, karta, o'tkazma va qarzga sotish, qisman to'lov, chek PDF.</p></div>
+    <div class="f"><i>📦</i><h3>Ombor va pochka hisobi</h3><p>Har tovar uchun pochkada necha dona ekani, pochka soni va jami dona kirimda, omborda va sotuvda ko'rinadi.</p></div>
+    <div class="f"><i>🚚</i><h3>Yuk hisoboti</h3><p>Kelgan har bir yuk: kimdan, qanchaga, kim kiritgan, qanchasi sotildi va qoplash uchun yana qancha sotish kerak.</p></div>
+    <div class="f"><i>💳</i><h3>Qarzlar nazorati</h3><p>Kim qancha qarz, muddati o'tganlari va yetkazib beruvchiga qarzingiz. To'lov kiritilganda qolgan qarz darhol ko'rinadi.</p></div>
+    <div class="f"><i>💰</i><h3>Tannarx va foyda</h3><p>Tovar har xil narxda kelsa, o'rtacha tannarx avtomatik hisoblanadi. Eski kirimlar o'z narxida qoladi.</p></div>
+    <div class="f"><i>🕓</i><h3>Narxsiz kirim</h3><p>Sotuvchi yukni narxsiz qabul qiladi, direktorga ogohlantirish boradi, narx keyin kiritiladi va hamma hisob qayta tuzatiladi.</p></div>
+    <div class="f"><i>↩️</i><h3>Qaytarish va tuzatish</h3><p>Xato yozilgan kirimni tuzatish yoki bekor qilish, mijoz qaytargan tovarni hisobdan to'g'ri chiqarish.</p></div>
+    <div class="f"><i>📊</i><h3>Hisobotlar</h3><p>Oylik, yillik va 5 yillik hisobotlar alohida. PDF yoki Word qilib yuklab olinadi.</p></div>
+    <div class="f"><i>📱</i><h3>Telefonga mos</h3><p>Sotuvchi ham, egasi ham telefondan ishlaydi. Alohida dastur o'rnatish shart emas.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="ekran"><div class="wrap">
+  <h2>Ekranlar</h2>
+  <p class="sub">Quyidagi hamma suratlar namuna ma'lumot bilan olingan. Bosib kattalashtiring.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="gal"><div class="shot zoom"><img id="gimg" src="img/dashboard-d.jpg" alt=""></div>
+    <div class="cap"><h3 id="gt"></h3><p id="gp"></p><ul id="gl"></ul></div></div>
+</div></section>
+
+<section id="telefon"><div class="wrap split">
+  <div>
+    <h2>Telefon cho'ntagingizdagi do'kon</h2>
+    <p class="sub" style="margin-bottom:14px">Do'kondan uzoqda ham bugungi savdo, foyda va qarzlarni ko'rasiz. Sotuvchi esa telefondan sotuv qila oladi.</p>
+    <div class="chips"><span>Brauzerda ochiladi</span><span>O'rnatish shart emas</span><span>Qora va oq fon</span><span>Katta tugmalar</span></div>
+  </div>
+  <div class="phones">
+    <div class="phone zoom"><img src="img/dashboard-m.jpg" alt="Telefonda bosh sahifa"></div>
+    <div class="phone zoom"><img src="img/pos-m.jpg" alt="Telefonda sotuv"></div>
+    <div class="phone zoom"><img src="img/earnings-m.jpg" alt="Telefonda hisobot"></div>
+  </div>
+</div></section>
+
+<section id="hisobot" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Hisobotlar: oy, yil va 5 yil</h2>
+  <p class="sub">Har bir davr alohida bo'limda, hammasi bir oynaga to'planib ketmaydi.</p>
+  <div class="timeline">
+    <div class="step"><h3>Oylik</h3><p>Yil va oyni tanlaysiz: kunlar, eng ko'p sotilgan tovarlar, kassirlar va to'lov turlari.</p></div>
+    <div class="step"><h3>Yillik</h3><p>Butun yilning umumiy hisoboti: savdo, tannarx, xarajat va sof foyda.</p></div>
+    <div class="step"><h3>5 yillik</h3><p>Yillarni yonma-yon solishtirasiz: qaysi yil yaxshi bo'ldi, qayerda o'sdi.</p></div>
+    <div class="step"><h3>Arxiv</h3><p>Yil tugagach hisobot arxivga tushadi, 5 yil saqlanadi va o'chirishdan oldin ogohlantiriladi.</p></div>
+  </div>
+  <div class="split" style="margin-top:34px">
+    <div class="shot zoom"><img src="img/earnings-year-d.jpg" alt="Yillik hisobot" loading="lazy"></div>
+    <div class="shot zoom"><img src="img/earnings-five-d.jpg" alt="5 yillik hisobot" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Kim nimani ko'radi</h2>
+  <p class="sub">Har bir xodimga faqat kerakli bo'limlar ochiladi.</p>
+  <div class="roles">
+    <div class="role"><small>DIREKTOR</small><h3>To'liq nazorat</h3><ul><li>Hamma bo'lim va hisobotlar</li><li>Xodimlar va ruxsatlar</li><li>Narxlar, sozlamalar, zaxira</li></ul></div>
+    <div class="role"><small>ZAMDIREKTOR</small><h3>Kundalik boshqaruv</h3><ul><li>Hamma sotuvchi ishini ko'radi</li><li>Sotuvchi hisobini ochadi</li><li>Sozlamalarsiz</li></ul></div>
+    <div class="role"><small>SOTUVCHI</small><h3>Faqat o'z ishi</h3><ul><li>Sotuv va yuk qabul qilish</li><li>Tannarxni ko'rmaydi</li><li>Kunlik jami va hisobotni ko'rmaydi</li></ul></div>
+  </div>
+</div></section>
+
+<section class="dark sec" id="xavfsizlik"><div class="wrap">
+  <h2>Xavfsizlik va ishonchlilik</h2>
+  <p class="sub">Do'kon ma'lumoti boshqalarga ko'rinmasligi va yo'qolmasligi uchun.</p>
+  <div class="grid">
+    <div class="f"><i>🛡️</i><h3>Avtomatik bloklash</h3><p>Ko'p marta xato parol yoki shubhali urinishlar bo'lsa, manzil o'zi vaqtincha yopiladi. Bloklar va jurnal admin panelda.</p></div>
+    <div class="f"><i>🔒</i><h3>HTTPS va himoya</h3><p>Aloqa shifrlanadi. Parollar bazada ochiq yozilmaydi, so'rovlar soni cheklanadi.</p></div>
+    <div class="f"><i>💾</i><h3>Zaxira nusxa</h3><p>Server har kuni nusxa oladi. Direktor bitta tugma bilan nusxani o'z kompyuteriga yuklab oladi.</p></div>
+    <div class="f"><i>🧮</i><h3>Hisob xatosiz</h3><p>Qaytarish, tuzatish va narx o'zgarishida qoldiq, qarz va tannarx qayta to'g'ri hisoblanadi. Ikki marta bosilgan to'lov ikki marta yozilmaydi.</p></div>
+    <div class="f"><i>🗂️</i><h3>Hamma amal izi</h3><p>Kim, qachon, nima qilgani hujjatlarda saqlanadi.</p></div>
+    <div class="f"><i>🌐</i><h3>Uch tilda</h3><p>Dastur o'zbek, rus va ingliz tilida. Admin panel to'liq o'zbekcha.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>Qanday qurilgan</h2>
+    <p class="sub" style="margin-bottom:14px">Oddiy, tez va xarajati kam texnologiyalar bilan yozilgan, bitta kichik serverda ishlaydi.</p>
+    <div class="chips"><span>Python</span><span>Django</span><span>Django REST Framework</span><span>SQLite</span><span>HTML / CSS / JavaScript</span><span>Nginx</span><span>Gunicorn</span><span>Ubuntu Linux</span><span>Let's Encrypt HTTPS</span></div>
+    <p style="color:var(--mut);margin-top:18px">Kod tartibli tuzilgan: <code>apps/</code> (ma'lumot va hisob-kitob), <code>api/</code> (har sahifa uchun alohida papka), <code>front/</code> (oddiy HTML/CSS/JS). Dastur 70 dan ortiq avtomatik testdan o'tadi va bitta buyruq bilan serverga o'rnatiladi.</p>
+  </div>
+  <div class="shot zoom"><img src="img/cargo-d.jpg" alt="Yuk hisoboti" loading="lazy"></div>
+</div></section>
+
+<section id="aloqa"><div class="wrap"><div class="cta2">
+  <h2>VIRA'ni o'z do'koningizda ko'rmoqchimisiz?</h2>
+  <p>Sizning do'koningizga moslab sozlash, ma'lumotni ko'chirish va ishga tushirishda yordam beraman.</p>
+  <a class="btn" href="https://t.me/karimovo1">Muallif bilan bog'lanish: Telegram</a>
+</div></div></section>
+
+<footer>VIRA · do'kon boshqaruv tizimi · Muallif: Karimov Vasliddin · Inha University in Tashkent<br>Suratlardagi hamma ma'lumot namunaviy.</footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+const G=[
+ ["Bosh sahifa","dashboard-d","Bugungi savdo va foyda","Egasi ochishi bilan kunning holatini ko'radi.",["Bugungi savdo, foyda, chek soni","So'nggi 7 kun grafigi","Mijozlar qarzi va yetkazuvchiga qarz","Kam qolgan tovar ogohlantirishi"]],
+ ["Sotuv","pos-d","Sekundlarda sotuv","Kassada navbat kutdirmaydigan sodda oyna.",["Shtrix-kod yoki nom bilan qidirish","Naqd, karta, o'tkazma, qarzga sotish","Qisman to'lov va qaytim","Chekni PDF qilib yuklash"]],
+ ["Savdolar","sales-d","Hamma cheklar bir joyda","Sana, mijoz va kassir bo'yicha qidirish.",["1 oy, 1 yil, 5 yil tugmalari","Har chekni ochib ko'rish","Qaytarish va to'lovni qayd etish","PDF va Word ga yuklash"]],
+ ["Mahsulotlar","products-d","Mahsulot va variantlar","Rang va o'lchamlar bilan birga.",["O'lcham va ranglarni birdaniga yaratish","Pochkada necha dona ekani","Sotuv va kelish narxi","CSV orqali yuklash"]],
+ ["Ombor","inventory-d","Qoldiq pochka va dona hisobida","Do'kon va ombor alohida ko'rinadi.",["Pochka soni va jami dona","Kam qolganlarni ajratish","Ko'chirish va inventarizatsiya","Harakatlar tarixi"]],
+ ["Kirim","receipts-d","Yuk qabul qilish","Yetkazuvchidan kelgan har bir yuk hujjat bo'ladi.",["Nakladnoy raqami va rasmi","Narxsiz qabul qilish","Xatoni tuzatish yoki bekor qilish","Yetkazuvchiga qarz avtomatik"]],
+ ["Yuk hisoboti","cargo-d","Kelgan yuk qancha ishladi","Har bir yuk bo'yicha sarf va qaytim.",["Sarflangan va sotilgan tushum","Qolgan tovar qiymati","Qoplash uchun yana qancha kerak","Qaysi sotuvchi qancha sotgani"]],
+ ["Daromad","earnings-d","Oylik hisobot","Oy tanlanadi, shu oyning o'zi ko'rinadi.",["Savdo, tannarx, xarajat, sof foyda","Kunlar bo'yicha jadval","Eng ko'p sotilgan tovarlar","PDF va Word"]],
+ ["Mijozlar","customers-d","Mijozlar va qarzlar","Kim qancha qarzdor va nechchi xarid qilgan.",["Faqat qarzdorlarni ko'rish","Qarz to'lovini qabul qilish","Mijoz guruhlari","Muddati o'tgan qarz ogohlantirishi"]],
+ ["Xodimlar","staff-d","Xodimlar ishi","Kim qancha sotgani va nechta yuk kiritgani.",["Sotuvchi hisobini ochish","Har bir xodim natijasi","Rollar va ruxsatlar","Oxirgi kirish vaqti"]],
+ ["Zaxira","manage-d","Ma'lumot yo'qolmaydi","Bitta tugma bilan nusxa.",["Zaxirani yuklab olish","Server har kuni o'zi nusxa oladi","Tashqi papkaga nusxa (kompyuterda)","Tiklash ko'rsatmasi"]]
+];
+const tabs=document.getElementById('tabs'),img=document.getElementById('gimg');
+function pick(i){[...tabs.children].forEach((b,j)=>b.classList.toggle('on',i===j));const g=G[i];img.src='img/'+g[1]+'.jpg';img.alt=g[2];
+ gt.textContent=g[2];gp.textContent=g[3];gl.innerHTML=g[4].map(x=>'<li>'+x+'</li>').join('');}
+G.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g[0];b.onclick=()=>pick(i);tabs.appendChild(b)});pick(0);
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){const im=z.querySelector('img');lb.firstElementChild.src=im.src;lb.classList.add('on')}else if(lb.classList.contains('on'))lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
