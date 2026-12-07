@@ -10,6 +10,9 @@ Sayt: https://vasliddin01.github.io/
 - Gmail: karimovvassliddin7@gmail.com
 - Telefon: +998 95 636 66 26, +998 93 711 15 72
 
+## Loyihalar
+- **VIRA** — do'kon boshqaruv tizimi: https://vasliddin01.github.io/vira/
+
 ## Tuzilishi
 - index.html — butun sayt (HTML, CSS va JavaScript bir faylda)
 
